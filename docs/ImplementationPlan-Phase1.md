@@ -1,4 +1,8 @@
-Epic 1: Foundational Setup & CI/CD
+# Implementation Plan - Phase 1 (MVP)
+
+This document outlines the tasks required to launch the Minimum Viable Product (MVP) of the Secure File API.
+
+## Epic 1: Foundational Setup & CI/CD
 Description: Establish the core project skeleton, minimal Azure environment, and automated CI/CD pipeline.
 Stories:
 1.1 Initialize Spring Boot project with dependencies (Web, Azure Blob, Azure Tables).
@@ -7,7 +11,7 @@ Stories:
 1.4 Configure staging/prod profiles using Spring profiles.
 1.5 Add internal docs: architecture diagram + developer setup guide.
 
-Epic 2: Core Upload API
+## Epic 2: Core Upload API
 Description: Implement secure upload, metadata persistence, validation, and reliability.
 Stories:
 2.1 Define FileMetadata model and Table Storage repository/service.
@@ -19,7 +23,7 @@ Stories:
 2.7 Add unit + integration tests.
 2.8 Configure Spring multipart upload limits to avoid memory pressure.
 
-Epic 3: Core Download API
+## Epic 3: Core Download API
 Description: Implement secure SAS-based download URL flow.
 Stories:
 3.1 Implement GET /files/{fileId}/download-url.
@@ -27,20 +31,18 @@ Stories:
 3.3 Implement SAS generator (short-lived URL).
 3.4 Add unit + integration tests.
 
-Epic 4: Security Hardening & Observability
-Description: Build required operational & security controls.
+## Epic 4: Security Hardening & Observability
+Description: Build required operational & security controls for a secure MVP launch.
 Stories:
 4.1 Implement global exception handler with consistent JSON schema.
 4.2 Add API error code catalog & consistent error code returns.
 4.3 Implement GET /health.
 4.4 Add correlation ID generation & propagation (X-Request-ID).
-4.5 Implement structured JSON logging + log to Azure Log Analytics.
-4.6 Implement PII-safe log redaction (mask user identifiers).
-4.7 Configure strict CORS policy.
-4.8 Integrate Azure Key Vault for secrets. Move secrets (azure.storage.connection-string, rapidapi.proxy.secret) from properties files to Key Vault.
-4.9 Enable Dependabot + GitHub secret scanning.
+4.5 Configure strict CORS policy.
+4.6 Integrate Azure Key Vault for secrets. Move secrets (azure.storage.connection-string, rapidapi.proxy.secret) from properties files to Key Vault.
+4.7 Enable Dependabot + GitHub secret scanning.
 
-Epic 5: Staging & Production Deployment
+## Epic 5: Staging & Production Deployment
 Description: Prepare the system for real-world operations and performance targets.
 Stories:
 5.0 Define Phase-1 NFRs (latency, throughput, storage growth).
@@ -52,7 +54,7 @@ Stories:
 5.6 Perform end-to-end tests in staging.
 5.7 Implement File Extension Validation (Block dangerous extensions like .sh, .exe regardless of MIME type).
 
-Epic 6: Launch & Finalization
+## Epic 6: Launch & Finalization
 Stories:
 6.1 Configure API + pricing on RapidAPI.
 6.2 Publish public API documentation.
